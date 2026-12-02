@@ -63,7 +63,16 @@
       nav.main{ margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; }
       nav.main a{ text-decoration:none; color:var(--ink); font-weight:700; font-size:.95rem; padding:9px 13px; border-radius:999px; }
       nav.main a:hover, nav.main a.on{ background:var(--plum-tint); color:var(--plum); }
-      @media (max-width:640px){ .brand-name{ font-size:1.08rem; } nav.main a{ padding:8px 9px; font-size:.88rem; } }
+      @media (max-width:640px){
+        .brand-name{ font-size:1.08rem; }
+        /* Mobile header: brand on its own row, nav full-width in one row
+           below it — the old layout squeezed the 4 nav links into a narrow
+           column beside the brand, making a ~170px tall header. */
+        .site-in{ flex-wrap:wrap; gap:6px 14px; padding:10px 0 12px; }
+        nav.main{ margin-left:0; flex:1 1 100%; flex-wrap:nowrap; justify-content:space-between; gap:4px; }
+        nav.main a{ flex:1 1 auto; text-align:center; padding:11px 6px; font-size:.88rem; min-height:44px;
+          display:inline-flex; align-items:center; justify-content:center; }
+      }
 
       /* ---------- hero ---------- */
       .hero{ display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding:46px 0 10px; }
@@ -177,6 +186,7 @@
 
       /* ---------- pins ---------- */
       .pin-cols{ columns:2; column-gap:16px; margin-top:22px; }
+      @media (max-width:520px){ .pin-cols{ columns:1; } /* 2 cols at 360px gave ~152px pins with titles wrapping to 5+ lines */ }
       @media (min-width:720px){ .pin-cols{ columns:3; } }
       @media (min-width:1080px){ .pin-cols{ columns:4; } }
       .pin{ break-inside:avoid; background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); margin-bottom:16px;
@@ -246,6 +256,28 @@
       .skel-line.w40{ width:40%; }
       @keyframes skpulse{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
       .view{ display:none; } .view.on{ display:block; }
+      /* ---------- responsive fixes (Dec 3): mobile tap targets, pins, tables, tool ---------- */
+      .table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:16px 0; border-radius:12px; box-shadow:var(--shadow); }
+      .table-wrap table.cost{ margin:0; box-shadow:none; border-radius:0; }
+      html, body{ overflow-x:clip; } /* safety net only — real fixes below; sticky header still works with clip */
+      @media (max-width:820px){
+        /* every control a thumb can tap is at least 44px tall on mobile & tablet */
+        nav.main a{ min-height:44px; }
+        .chip{ min-height:44px; padding:11px 16px; }
+        .mini{ min-height:44px; padding:11px 14px; }
+        .pager button{ min-height:44px; min-width:44px; }
+        .btn.small{ min-height:44px; }
+        .search-box input{ min-height:44px; }
+        input[type=range]{ min-height:44px; }
+        .tool input[type=number]{ min-height:44px; }
+        .crumb a{ display:inline-block; min-height:44px; line-height:44px; } /* standalone back link, not mid-sentence */
+      }
+      @media (max-width:520px){
+        .search-box kbd{ display:none; } /* no Ctrl key on mobile keyboards; frees room for the input */
+        .tool{ padding:20px 18px; } /* was 26px: left the budget bars only ~70px of track at 360px */
+        .bar-row{ grid-template-columns:96px 1fr 64px; gap:10px; font-size:.88rem; }
+        #toast{ max-width:calc(100vw - 32px); text-align:center; }
+      }
       @media print{ header.site, .toolbar, .pager, footer.site, .adslot, .hero-cta, #toast{ display:none !important; } body{ background:#fff; } }
     </style>
   </head>
@@ -743,7 +775,7 @@
         const t = b.table;
         let rows = t.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>0?"num":""}">${c}</td>`).join("")}</tr>`).join("");
         if (t.total) rows += `<tr class="total">${t.total.map((c,i)=>`<td class="${i>0?"num":""}">${c}</td>`).join("")}</tr>`;
-        return `<table class="cost fade"><thead><tr>${t.head.map((c,i)=>`<th class="${i>0?"num":""}">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+        return `<div class="table-wrap fade"><table class="cost"><thead><tr>${t.head.map((c,i)=>`<th class="${i>0?"num":""}">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
       }
       return "";
     }
