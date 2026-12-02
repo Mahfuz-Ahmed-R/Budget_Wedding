@@ -242,6 +242,26 @@
       .info-card p{ color:var(--ink-soft); margin:8px 0; font-size:.96rem; }
       footer.site{ margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--ink-soft); font-size:.9rem; }
       footer.site .row{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+      .foot-links{ display:flex; gap:4px 24px; flex-wrap:wrap; margin-top:18px; }
+      .foot-links a{ color:var(--ink); font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+      .foot-links a:hover{ color:var(--plum); }
+
+      /* ---------- about / privacy / contact pages ---------- */
+      .page{ max-width:760px; margin:0 auto; padding:32px 0 8px; }
+      .page h1{ font-size:clamp(1.9rem,4.4vw,2.6rem); font-weight:800; margin-bottom:12px; }
+      .page h2{ font-size:1.35rem; margin:28px 0 4px; color:var(--plum-deep); }
+      @media (prefers-color-scheme: dark){ .page h2{ color:var(--gold-soft); } }
+      .page p{ margin:12px 0; }
+      .page ul{ list-style:none; padding:0; margin:12px 0; }
+      .page ul li{ padding:7px 0 7px 30px; position:relative; border-bottom:1px dashed var(--line); }
+      .page ul li::before{ content:"✓"; position:absolute; left:2px; top:7px; color:var(--olive); font-weight:800; }
+      .page ul li b{ color:var(--ink); }
+      form.contact{ display:grid; gap:14px; max-width:560px; margin-top:18px; }
+      form.contact label{ font-weight:700; font-size:.92rem; display:grid; gap:6px; }
+      form.contact input, form.contact textarea{ border:1.5px solid var(--line); border-radius:11px; padding:11px 14px; background:var(--card); color:var(--ink); font:inherit; width:100%; min-height:44px; }
+      form.contact textarea{ min-height:120px; resize:vertical; }
+      form.contact .err{ color:#B3362B; font-size:.84rem; font-weight:600; min-height:1em; }
+      @media (prefers-color-scheme: dark){ form.contact .err{ color:#F0937F; } }
       #toast{ position:fixed; left:50%; bottom:26px; transform:translate(-50%,80px); opacity:0; pointer-events:none; background:var(--plum); color:#FFF7EC;
         padding:12px 22px; border-radius:999px; font-weight:800; box-shadow:var(--shadow); transition:transform .35s ease, opacity .35s ease; z-index:99; }
       #toast.show{ transform:translate(-50%,0); opacity:1; }
@@ -355,11 +375,13 @@
             <h2>About The Budget Wedding</h2>
             <p>The average US wedding now costs $34,200 — but the median couple spends $18,231, and plenty spend far less. The gap between those numbers is where this site lives.</p>
             <p>Every guide here starts from a real budget — $10k, $15k or $25k — with real cost tables, DIY-versus-hire comparisons and free printables, built around the styles couples are actually saving on Pinterest in 2026.</p>
+            <p>Read more on our <a href="#about">About page</a> — or <a href="#contact">contact us</a> with a question about a guide or a budget.</p>
           </div>
           <div class="info-card fade">
             <h2>Privacy Policy</h2>
             <p>This site is a static website: it has no accounts, no sign-ups and no comment forms, and it does not collect or store your personal information.</p>
             <p>Pages may show advertising served by Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in your Google Ads Settings. Search and filters on this page run only in your browser — nothing you type is sent anywhere.</p>
+            <p>Read the full <a href="#privacy">Privacy Policy</a>.</p>
           </div>
         </div>
       </section>
@@ -417,12 +439,93 @@
         </div>
         <div class="adslot" aria-hidden="true"><span>Advertisement</span></div>
       </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="view-about" class="view">
+        <div class="page">
+          <span class="script" style="font-size:1.8rem;color:var(--plum)">plan it beautifully…</span>
+          <h1>About The Budget Wedding</h1>
+          <p>The average US wedding now costs $34,200 — but the median couple spends $18,231, and plenty spend far less. The gap between those numbers is where this site lives.</p>
+          <p>Every guide here starts from a real budget — $10k, $15k or $25k — with real cost tables, DIY-versus-hire comparisons and free printables, built around the styles couples are actually saving on Pinterest in 2026.</p>
+          <h2>What every guide promises</h2>
+          <ul>
+            <li><strong>Real numbers first.</strong> If we quote a price, it comes from a published study or a real vendor split — venue 29%, catering 24% — not a guess.</li>
+            <li><strong>DIY versus hire, honestly.</strong> We say what is worth doing yourself and what is worth paying a professional for.</li>
+            <li><strong>Free printables.</strong> Checklists and games you can print at home, with no sign-up.</li>
+            <li><strong>2026 trends, not last year's.</strong> Drapery backdrops, plum and olive, opalite — the styles couples are actually saving right now.</li>
+          </ul>
+          <h2>How this site makes money</h2>
+          <p>The Budget Wedding is free to read. The site is supported by display advertising served by Google AdSense — the ads you see on the pages help pay for the guides and printables. We do not sell anything here, and we do not ask you to create an account.</p>
+          <p>Questions about a guide, a budget number, or a trend we should cover? <a href="#contact">Send us a message</a>.</p>
+        </div>
+      </section>
+
+      <!-- ============ PRIVACY ============ -->
+      <section id="view-privacy" class="view">
+        <div class="page">
+          <h1>Privacy Policy</h1>
+          <p><strong>Last updated:</strong> December 3, 2026</p>
+          <p>This page explains what information The Budget Wedding collects when you visit, and how it is used. We keep it short and in plain words.</p>
+          <h2>What we collect</h2>
+          <ul>
+            <li><strong>Visit data.</strong> Like most websites, we receive standard technical information: your browser type, device, the pages you view, and roughly where in the world you are visiting from (country level).</li>
+            <li><strong>Cookies.</strong> This site and its advertising partners use cookies to remember simple preferences and to show and measure ads.</li>
+            <li><strong>Messages you send us.</strong> If you use the contact form, we receive the name, email address, and message you type, so we can reply.</li>
+          </ul>
+          <h2>Cookies</h2>
+          <p>Cookies are small files stored in your browser. They let the site and its advertising partners remember that you visited, and show ads that are more relevant to you. You can block or delete cookies in your browser settings at any time — the guides, checklists and budget tool will still work.</p>
+          <h2>Advertising</h2>
+          <p>The Budget Wedding shows ads served by <strong>Google AdSense</strong>. Google and its partners may use cookies to show ads based on your visits to this and other websites. This is how the site earns money and stays free to read. You can opt out of personalized advertising in your <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and learn more about how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com</a>.</p>
+          <h2>What we do not do</h2>
+          <ul>
+            <li>We do not sell your personal information.</li>
+            <li>We do not run accounts or sign-ups, and we do not ask for passwords, payment details, or ID on this site.</li>
+            <li>We do not knowingly collect information from children under 13.</li>
+            <li>Search and filters on this site run only in your browser — nothing you type into the search box is sent anywhere.</li>
+          </ul>
+          <h2>Your choices</h2>
+          <p>You can block or delete cookies in your browser settings at any time. If you contacted us and want your message deleted, write to us through the <a href="#contact">contact page</a> and we will remove it.</p>
+          <h2>Changes</h2>
+          <p>If this policy changes, the new version will be posted on this page with a new date at the top.</p>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="view-contact" class="view">
+        <div class="page">
+          <span class="script" style="font-size:1.8rem;color:var(--plum)">we would love to hear from you…</span>
+          <h1>Contact us</h1>
+          <p>A question about a guide, a budget number that looks wrong, or a 2026 trend we should cover? Send a message and we will reply by email. The button opens your own email app with the message ready — nothing is stored on this page.</p>
+          <form class="contact" id="contactForm" novalidate>
+            <label>Your name
+              <input type="text" id="cfName" autocomplete="name" placeholder="e.g. Alex" />
+              <span class="err" id="errName"></span>
+            </label>
+            <label>Your email
+              <input type="email" id="cfEmail" autocomplete="email" placeholder="you@example.com" />
+              <span class="err" id="errEmail"></span>
+            </label>
+            <label>Message
+              <textarea id="cfMsg" rows="5" placeholder="Tell us which guide it is about and what you need…"></textarea>
+              <span class="err" id="errMsg"></span>
+            </label>
+            <div><button class="btn" type="submit">Open in my email app</button></div>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site">
       <div class="wrap row">
         <span><b style="color:var(--ink)">The Budget Wedding</b> — beautiful weddings at $10k, $15k and $25k.</span>
         <span>Trend data: Pinterest Wedding Trends Report 2026 · Costs: The Knot 2026 Real Weddings Study</span>
+      </div>
+      <div class="wrap">
+        <nav class="foot-links" aria-label="About and help">
+          <a href="#about">About</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
     </footer>
 
@@ -685,7 +788,7 @@
     }); }
 
     /* ================= ROUTER ================= */
-    const VIEWS = ["home","article","pins","boards","budget"];
+    const VIEWS = ["home","article","pins","boards","budget","about","privacy","contact"];
     function show(view){
       VIEWS.forEach(v=> $("#view-"+v).classList.toggle("on", v===view));
       document.querySelectorAll("nav.main a").forEach(a=>{
@@ -702,6 +805,10 @@
       if (h === "#pins"){ renderPins(pinBoard); show("pins"); return; }
       if (h === "#boards"){ renderBoards(); show("boards"); return; }
       if (h === "#budget"){ show("budget"); return; }
+      if (h === "#about" || h === "#privacy" || h === "#contact"){
+        document.title = (h === "#about" ? "About" : h === "#privacy" ? "Privacy Policy" : "Contact") + " — The Budget Wedding";
+        show(h.slice(1)); return;
+      }
       show("home");
       if (h === "#ideas"){ const el = $("#ideas"); if (el) el.scrollIntoView(); }
     }
@@ -884,6 +991,18 @@
     renderBudget();
     watchFades($("#trendGrid"));
     watchFades(document.querySelector(".info-grid"));
+    /* ---------- contact form: opens the visitor's email app ---------- */
+    $("#contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = $("#cfName").value.trim(), email = $("#cfEmail").value.trim(), msg = $("#cfMsg").value.trim(), ok = true;
+      $("#errName").textContent = name ? "" : (ok = false, "Please tell us your name.");
+      $("#errEmail").textContent = /.+@.+\..+/.test(email) ? "" : (ok = false, "Please enter a valid email address.");
+      $("#errMsg").textContent = msg.length >= 10 ? "" : (ok = false, "Please write a few words (at least 10 characters).");
+      if (!ok) return;
+      var body = encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
+      location.href = "mailto:hello@budgetwedding.example?subject=" + encodeURIComponent("Budget Wedding message from " + name) + "&body=" + body;
+      toast("Opening your email app with the message ready to send.");
+    });
     route();
     </script>
   </body>
