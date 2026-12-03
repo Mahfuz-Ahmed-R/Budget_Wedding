@@ -93,7 +93,7 @@
       .hero-stats .l{ font-size:.82rem; color:var(--ink-soft); max-width:9.5rem; }
       .hero-img{ border-radius:210px 210px var(--radius) var(--radius); overflow:hidden; box-shadow:var(--shadow); aspect-ratio:4/4.6; }
       .hero-img img{ width:100%; height:100%; object-fit:cover; animation:kenburns 16s ease-in-out infinite alternate; }
-      .hero>div:first-child{ animation:fadeUp .8s ease backwards; }
+      .hero>div:first-child{ animation:none; }
       @keyframes kenburns{ from{ transform:scale(1); } to{ transform:scale(1.07); } }
       @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } }
       @media (max-width:860px){ .hero-img{ aspect-ratio:4/3.4; border-radius:150px 150px var(--radius) var(--radius); } }
@@ -138,8 +138,8 @@
       .card h3{ font-size:1.22rem; font-weight:700; }
       .card p{ margin:0; color:var(--ink-soft); font-size:.94rem; }
       .card .meta{ margin-top:auto; padding-top:6px; font-size:.83rem; font-weight:700; color:var(--plum); display:flex; gap:14px; flex-wrap:wrap; }
-      .fade{ opacity:0; transform:translateY(16px); }
-      .fade.in{ opacity:1; transform:none; transition:opacity .85s ease, transform .85s ease; }
+      .fade{ opacity:1; transform:none; }
+      .fade.in{ transition:none; }
       @media (prefers-reduced-motion: reduce){ .fade{ opacity:1; transform:none; } .fade.in{ transition:none; } html{ scroll-behavior:auto; }
         .card,.pin,.board-card{ animation:none; } .hero-img img{ animation:none; } .hero>div:first-child{ animation:none; }
         .skel-ph,.skel-line{ animation:none; } }
