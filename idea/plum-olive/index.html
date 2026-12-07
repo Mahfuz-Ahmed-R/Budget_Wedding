@@ -11,6 +11,9 @@
 <meta property="og:description" content="Searches for plum and olive weddings are up 1,380%. Here is the full palette — tables, flowers, stationery and details.">
 <meta property="og:url" content="https://budgetwedding-five.vercel.app/idea/plum-olive/">
 <meta property="og:image" content="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/budget-wedding-images/plum.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Great+Vibes&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3076310103347341" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -35,35 +38,84 @@
 }
 </script>
 <style>
-  body { margin: 0; background: #FCF8F6; color: #2C2024;
-         font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; }
-  header { background: #7A3B4F; color: #fff; padding: 14px 20px; }
-  header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.2rem; font-family: system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 26px 20px 52px; }
-  h1 { font-size: 2rem; line-height: 1.25; margin: 0.4em 0 0.3em; }
-  h2, h3 { color: #7A3B4F; margin-top: 1.5em; font-family: system-ui, sans-serif; }
-  .meta { color: #5c635e; font-family: system-ui, sans-serif; font-size: 0.92rem; margin-bottom: 1.2em; }
-  img.hero { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 1.4em; }
-  ul, ol { padding-left: 1.4em; }
-  li { margin-bottom: 0.45em; }
-  table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; }
-  a.back { color: #7A3B4F; font-family: system-ui, sans-serif; font-weight: 600; text-decoration: none; }
-  footer { text-align: center; color: #5c635e; padding: 24px; border-top: 1px solid #e2ddd5; font-family: system-ui, sans-serif; font-size: 0.9rem; }
-  footer a { color: #7A3B4F; }
+
+  :root{
+    --bg:#FBF5EC; --surface:#FFFFFF; --surface2:#F5EAD9;
+    --ink:#33231F; --muted:#6E5A52; --line:#EAD9C8;
+    --accent:#5B2333; --accent-ink:#FFFFFF; --accent-soft:#F7E8EC;
+    --shadow:0 10px 30px rgba(67,24,38,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1D1216; --surface:#2A1A20; --surface2:#26171D;
+      --ink:#F3E7DC; --muted:#C4AFA2; --line:#46303A;
+      --accent:#B45B74; --accent-ink:#FFFFFF; --accent-soft:#3A212B;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.68; -webkit-font-smoothing:antialiased; }
+  header.site{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 90%, transparent);
+               backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .head-in{ max-width:1180px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); }
+  .brand-mark{ width:38px; height:38px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+                display:grid; place-items:center; font-weight:800; font-size:1rem; flex:none; }
+  .brand-name{ font-family:"Playfair Display",Georgia,serif; font-weight:700; font-size:1.25rem; display:block; line-height:1.1; }
+  .brand-tag{ font-size:.78rem; color:var(--muted); display:block; }
+  nav.top{ margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; }
+  nav.top a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem; padding:8px 12px; border-radius:9px; }
+  nav.top a:hover{ background:var(--surface2); }
+  main{ max-width:800px; margin:0 auto; padding:28px 20px 56px; }
+  .back{ display:inline-block; color:var(--accent); text-decoration:none; font-weight:700; margin-bottom:14px; }
+  .pill{ display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700;
+          font-size:.82rem; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+  h1{ font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.85rem,4vw,2.5rem); line-height:1.18; margin:0 0 10px; }
+  .meta{ color:var(--muted); font-size:.92rem; margin:0 0 18px; }
+  img.hero{ width:100%; max-height:440px; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow); display:block; margin-bottom:22px; }
+  article.card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+                 padding:26px 28px; box-shadow:var(--shadow); }
+  article.card h2, article.card h3{ font-family:"Playfair Display",Georgia,serif; color:var(--accent); margin:1.45em 0 0.45em; line-height:1.25; }
+  article.card h2:first-child{ margin-top:0; }
+  article.card p.lede{ font-size:1.08rem; color:var(--muted); margin-top:0; }
+  ul, ol{ padding-left:1.35em; }
+  li{ margin-bottom:0.5em; }
+  ul.checklist{ list-style:none; padding-left:0; }
+  ul.checklist li::before{ content:"✓ "; color:var(--accent); font-weight:800; }
+  .callout{ background:var(--surface2); border-left:4px solid var(--accent); padding:14px 16px; border-radius:8px; margin-top:1.4em; }
+  table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:.95rem; }
+  th, td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th{ background:var(--surface2); font-weight:700; }
+  .swatches{ display:flex; flex-wrap:wrap; gap:10px; margin:1em 0; }
+  .swatch{ display:inline-flex; align-items:center; gap:7px; background:var(--surface2); padding:5px 11px; border-radius:999px; font-size:.88rem; }
+  .swatch i{ width:14px; height:14px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.15); }
+  footer.site{ text-align:center; color:var(--muted); padding:28px 20px; border-top:1px solid var(--line); font-size:.9rem; }
+  footer.site a{ color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:640px){ article.card{ padding:20px 18px; } }
 </style>
 </head>
 <body>
-<header><a href="/">The Budget Wedding</a></header>
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">💍</span>
+      <span><span class="brand-name">The Budget Wedding</span><span class="brand-tag">Ideas · Budgets · Checklists</span></span>
+    </a>
+    <nav class="top" aria-label="Main"><a href="/">Ideas</a><a href="/#budget">Budget Tool</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
 <main>
-  <p><a class="back" href="/">&larr; Back to The Budget Wedding</a></p>
+  <a class="back" href="/">&larr; Back to The Budget Wedding</a>
+  <div><span class="pill">Colours</span></div>
   <h1>Plum and Olive Wedding: 21 Ideas for the 2026 Colour Trend</h1>
-  <p class="meta">By Mahfuz Ahmed &middot; Colours &middot; Published 2026-12-02</p>
+  <p class="meta">By Mahfuz Ahmed &middot; Published 2026-12-02 &middot; Updated 2026-12-07</p>
   <img class="hero" src="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/budget-wedding-images/plum.jpg" alt="Plum and Olive Wedding: 21 Ideas for the 2026 Colour Trend">
-  <p><strong>Searches for plum and olive weddings are up 1,380%. Here is the full palette — tables, flowers, stationery and details.</strong></p>
-  <p>If one colour story owns 2026 weddings, it is this one. Pinterest's Wedding Trends Report 2026 puts “plum and olive wedding” searches up 1,380% and “plum wedding theme” up 630% — deep plum brings the romance, olive keeps it calm and earthy, and gold warms the whole thing up.</p>
+  <article class="card">
+    <p class="lede"><strong>Searches for plum and olive weddings are up 1,380%. Here is the full palette — tables, flowers, stationery and details.</strong></p>
+    <p>If one colour story owns 2026 weddings, it is this one. Pinterest's Wedding Trends Report 2026 puts “plum and olive wedding” searches up 1,380% and “plum wedding theme” up 630% — deep plum brings the romance, olive keeps it calm and earthy, and gold warms the whole thing up.</p>
 <h2>The Palette</h2>
-<p><strong>Palette:</strong> Deep Plum (#5B2333), Fig (#7A3B4F), Dusty Mauve (#A9717F), Olive (#6B7250), Sage (#9AA582), Warm Gold (#C9A24B)</p>
+<div class="swatches"><span class="swatch"><i style="background:#5B2333"></i>Deep Plum</span><span class="swatch"><i style="background:#7A3B4F"></i>Fig</span><span class="swatch"><i style="background:#A9717F"></i>Dusty Mauve</span><span class="swatch"><i style="background:#6B7250"></i>Olive</span><span class="swatch"><i style="background:#9AA582"></i>Sage</span><span class="swatch"><i style="background:#C9A24B"></i>Warm Gold</span></div>
 <p>Rule of thumb: plum is the star (about 60% of your colour), olive and sage are the support (30%), and gold is the sparkle (10%). Keep the base — linens, chairs, walls — neutral so the colours can breathe.</p>
 <h2>Tables &amp; Reception (Ideas 1–7)</h2>
 <ul><li>Plum velvet table runner over plain ivory linen — one runner transforms a rented table.</li><li>Olive-green linen napkins, loosely knotted, on white plates.</li><li>Plum glass goblets — coloured glassware reads expensive in photos and costs little to hire.</li><li>Low centrepieces of plum dahlias with olive and eucalyptus foliage.</li><li>Taper candles in brass holders, mixed heights down the table.</li><li>A halved fig or a small plum at each place setting — the “fig wedding” search is up 515% for a reason.</li><li>Gold cutlery to warm up the cool plum tones.</li></ul>
@@ -75,11 +127,11 @@
 <p>Deep plum is rich and dramatic, so pairing it with too much black or navy can make an indoor reception feel heavy. Keep 60% of the room light—ivory linens, warm wood chairs, or soft sage napkins—and concentrate deep plum in high-impact spots like bridesmaid dresses, taper candles, and focal garden roses.</p>
 <h2>Budget-friendly ways to pull off the palette</h2>
 <ul><li><b>Greenery-heavy bouquets:</b> Olive branches, seeded eucalyptus, and ruscus cost a fraction of imported roses and give you that effortless organic olive tone.</li><li><b>Dyed cheesecloth table runners:</b> Buying dusty-plum or sage gauze runners online costs $4–$6 per table instead of $25 rental linens.</li><li><b>Warm brass &amp; gold thrifting:</b> Mix mismatched thrift-store brass candlesticks down long tables for warm evening glow under $40 total.</li></ul>
-  <hr style="margin:2em 0;border:0;border-top:1px solid #e2ddd5">
-  <p><a class="back" href="/">&larr; Browse all guides on The Budget Wedding</a></p>
+  </article>
+  <p style="margin-top:24px"><a class="back" href="/">&larr; Browse all guides on The Budget Wedding</a></p>
 </main>
-<footer>
-  The Budget Wedding &middot; Real wedding budgets, DIY ideas &amp; printable checklists<br>
+<footer class="site">
+  <strong>The Budget Wedding</strong> &middot; Real wedding budget breakdowns, DIY guides, and free printable checklists.<br>
   <a href="/#about">About</a> &middot; <a href="/#privacy">Privacy Policy</a> &middot; <a href="/#contact">Contact (jhonskaul527@gmail.com)</a>
 </footer>
 </body>
