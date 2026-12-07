@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://budgetwedding-five.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://budgetwedding-five.vercel.app/#idea-budget-10000-breakdown</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://budgetwedding-five.vercel.app/#idea-micro-wedding-30-guests-17100</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/checklist/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/plum-olive/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/budget-15000/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/drapery/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/opalite/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/centerpieces/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/jazz-club/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/flower-bar/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/games/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/micro-wedding/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/budget-10000-breakdown/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://budgetwedding-five.vercel.app/idea/micro-wedding-30-guests-17100/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
