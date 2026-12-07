@@ -1,0 +1,22 @@
+# Budget Wedding
+
+> Beautiful budget wedding ideas, real budget breakdowns, free checklists and planning guides — without the $34,200 price tag.
+
+## Ideas
+
+- [The 12-Month Wedding Planning Checklist (Free Printable)](https://budgetwedding-five.vercel.app/idea/checklist/)
+- [Plum and Olive Wedding: 21 Ideas for the 2026 Colour Trend](https://budgetwedding-five.vercel.app/idea/plum-olive/)
+- [How to Plan a $15,000 Wedding: A Real Budget Breakdown](https://budgetwedding-five.vercel.app/idea/budget-15000/)
+- [Drapery Backdrop Wedding Ideas: DIY for $100 vs Hired for $1,200](https://budgetwedding-five.vercel.app/idea/drapery/)
+- [Opalite Wedding Ideas: 15 Ways to Use the +2,710% Trend](https://budgetwedding-five.vercel.app/idea/opalite/)
+- [25 Affordable Wedding Centerpieces Under $50 a Table](https://budgetwedding-five.vercel.app/idea/centerpieces/)
+- [Jazz Club Wedding: How to Plan a Speakeasy-Style Reception](https://budgetwedding-five.vercel.app/idea/jazz-club/)
+- [Flower Bar Wedding Setup: What It Costs and How to DIY It](https://budgetwedding-five.vercel.app/idea/flower-bar/)
+- [Printable Wedding Games: 12 Free Games Your Guests Will Actually Play](https://budgetwedding-five.vercel.app/idea/games/)
+- [Micro Wedding Ideas: How to Plan a Beautiful Wedding for Under 50 Guests](https://budgetwedding-five.vercel.app/idea/micro-wedding/)
+- [$10,000 Wedding Budget Breakdown: Where Every Dollar Goes](https://budgetwedding-five.vercel.app/idea/budget-10000-breakdown/)
+- [Micro Wedding for 30 Guests: $17,100 Budget Breakdown](https://budgetwedding-five.vercel.app/idea/micro-wedding-30-guests-17100/)
+
+## More
+
+- [Sitemap](https://budgetwedding-five.vercel.app/sitemap.xml)
