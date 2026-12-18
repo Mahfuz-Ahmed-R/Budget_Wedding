@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Great_Vibes, Nunito_Sans } from "next/font/google";
 import Script from "next/script";
@@ -109,6 +110,7 @@ export default function RootLayout({
         <main className="wrap">{children}</main>
         <Footer />
         <ScrollHelpers />
+              <Analytics />
       </body>
     </html>
   );
