@@ -3,22 +3,44 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="site">
-      <div className="wrap row">
-        <span>
-          <b style={{ color: "var(--ink)" }}>The Budget Wedding</b> — beautiful weddings at $10k,
-          $15k and $25k.
-        </span>
-        <span>
-          Trend data: Pinterest Wedding Trends Report 2026 · Costs: The Knot 2026 Real Weddings
-          Study
-        </span>
+      <div className="wrap foot-cols">
+        <div className="foot-brand">
+          <b>The Budget Wedding</b>
+          <p>
+            Quiet-luxury wedding planning at $10k, $15k and $25k — real vendor
+            breakdowns, printable checklists, and 2026 Pinterest trends.
+          </p>
+        </div>
+        <div>
+          <span className="foot-head">Planning</span>
+          <ul className="foot-list">
+            <li><Link href="/#ideas">All Ideas</Link></li>
+            <li><Link href="/budget">Budget Calculator</Link></li>
+            <li><Link href="/#trendGrid">2026 Trends</Link></li>
+          </ul>
+        </div>
+        <div>
+          <span className="foot-head">Categories</span>
+          <ul className="foot-list">
+            <li><Link href="/?q=Decor#ideas">Decor &amp; Tables</Link></li>
+            <li><Link href="/?q=Colours#ideas">Colour Palettes</Link></li>
+            <li><Link href="/?q=Micro#ideas">Micro Weddings</Link></li>
+          </ul>
+        </div>
+        <div>
+          <span className="foot-head">Publication</span>
+          <ul className="foot-list">
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/privacy">Privacy Policy</Link></li>
+          </ul>
+        </div>
       </div>
-      <div className="wrap">
-        <nav className="foot-links" aria-label="About and help">
-          <Link href="/about">About</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
+      <div className="wrap foot-bottom">
+        <span>© {new Date().getFullYear()} The Budget Wedding</span>
+        <span>
+          Trend data: Pinterest Wedding Trends Report 2026 · Costs: The Knot 2026 Real Weddings Study
+        </span>
       </div>
     </footer>
   );

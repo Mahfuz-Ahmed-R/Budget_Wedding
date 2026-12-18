@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import fallbackData from "@/data/fallback.json";
 
@@ -128,7 +129,7 @@ export function getFallbackArticles(): Article[] {
   return (fallbackData as ArticleRow[]).map(mapRow);
 }
 
-export async function fetchAllArticles(): Promise<Article[]> {
+export const fetchAllArticles = cache(async (): Promise<Article[]> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -144,9 +145,9 @@ export async function fetchAllArticles(): Promise<Article[]> {
   } catch {
     return getFallbackArticles();
   }
-}
+});
 
-export async function fetchArticleBySlug(slug: string): Promise<Article | null> {
+export const fetchArticleBySlug = cache(async (slug: string): Promise<Article | null> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -162,4 +163,4 @@ export async function fetchArticleBySlug(slug: string): Promise<Article | null> 
     // fall back to local JSON
   }
   return getFallbackArticles().find((a) => a.slug === slug) || null;
-}
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATS, type Article } from "@/lib/supabase";
@@ -102,7 +103,14 @@ export default function IdeasExplorer({ articles }: { articles: Article[] }) {
             style={{ animationDelay: `${(i % 8) * 0.07}s` }}
           >
             <span className="ph">
-              <img src={a.img} alt={a.alt || a.title} loading="lazy" />
+              {a.img ? (
+                <Image
+                  src={a.img}
+                  alt={a.alt || a.title}
+                  fill
+                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 380px"
+                />
+              ) : null}
             </span>
             <span className="bd">
               <span className="tag">{a.cat}</span>

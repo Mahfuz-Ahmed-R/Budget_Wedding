@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Great_Vibes, Nunito_Sans } from "next/font/google";
+import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,25 +8,24 @@ import ScrollHelpers from "@/components/ScrollHelpers";
 import { SITE_URL, SUPABASE_URL, BUCKET } from "@/lib/supabase";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-great-vibes",
+  variable: "--font-nunito-sans",
   display: "swap",
 });
 
-const nunitoSans = Nunito_Sans({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-nunito-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -82,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${greatVibes.variable} ${nunitoSans.variable}`}
+      className={`${cormorant.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <link rel="icon" href="data:," />

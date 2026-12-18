@@ -1,5 +1,6 @@
 import Link from "next/link";
 import IdeasExplorer from "@/components/IdeasExplorer";
+import { CountUp, HeroSlideshow, type SlideItem } from "@/components/MotionPrimitives";
 import { buildWebsiteJsonLd } from "@/lib/ld";
 import { fetchAllArticles, TRENDS } from "@/lib/supabase";
 
@@ -9,6 +10,23 @@ export default async function HomePage() {
   const articles = await fetchAllArticles();
   const ld = buildWebsiteJsonLd();
 
+  const slides: SlideItem[] = [
+    {
+      src: "/hero.jpg",
+      alt: "Romantic budget wedding table setting with candles and florals",
+      caption: "Candlelit Tablescape — $15k Real Wedding",
+    },
+    ...articles
+      .filter((a) => Boolean(a.img))
+      .slice(0, 3)
+      .map((a) => ({
+        src: a.img,
+        alt: a.alt || a.title,
+        caption: a.title,
+        href: `/idea/${a.slug}`,
+      })),
+  ];
+
   return (
     <>
       <script
@@ -17,43 +35,59 @@ export default async function HomePage() {
       />
       <section>
         <div className="hero">
-          <div>
-            <span className="script">plan it beautifully…</span>
-            <h1>
-              A beautiful wedding, without the <span className="hl">$34,200</span> price tag.
+          <div className="hero-copy">
+            <span className="script fade-up" style={{ animationDelay: "0.05s" }}>
+              editorial bridal planning · 2026 edition
+            </span>
+            <h1 className="fade-up" style={{ animationDelay: "0.12s" }}>
+              A timeless wedding, without the{" "}
+              <span className="hl">
+                <CountUp target={34200} prefix="$" />
+              </span>{" "}
+              price tag.
             </h1>
-            <p className="lede">
-              Real budget breakdowns, free printable checklists and the exact 2026 styles couples
-              are saving on Pinterest — planned step by step, at $10k, $15k and $25k.
+            <p className="lede fade-up" style={{ animationDelay: "0.2s" }}>
+              Real vendor breakdowns, printable timelines, and the exact 2026
+              aesthetics couples are saving — planned with intention at $10k,
+              $15k, and $25k.
             </p>
-            <div className="hero-cta">
+            <div className="hero-cta fade-up" style={{ animationDelay: "0.28s" }}>
               <a className="btn" href="#ideas">
-                Browse the ideas
+                Browse the index ↓
               </a>
               <Link className="btn ghost" href="/budget">
                 Open Budget Tool
               </Link>
             </div>
-            <div className="hero-stats">
+            <div className="hero-stats fade-up" style={{ animationDelay: "0.36s" }}>
               <div>
-                <div className="n">7bn+</div>
+                <div className="n">
+                  <CountUp target={7} suffix="bn+" />
+                </div>
                 <div className="l">wedding searches on Pinterest last year</div>
               </div>
               <div>
-                <div className="n">16.7bn</div>
-                <div className="l">wedding ideas saved on Pinterest</div>
+                <div className="n">
+                  <CountUp target={16.7} decimals={1} suffix="bn" />
+                </div>
+                <div className="l">wedding ideas saved by couples</div>
               </div>
               <div>
-                <div className="n">77%</div>
-                <div className="l">of couples plan their wedding on Pinterest</div>
+                <div className="n">
+                  <CountUp target={77} suffix="%" />
+                </div>
+                <div className="l">of couples plan their wedding visually</div>
               </div>
             </div>
           </div>
-          <div className="hero-img">
-            <img
-              src="/hero.jpg"
-              alt="Romantic budget wedding table setting with candles and florals"
-            />
+
+          <HeroSlideshow slides={slides} />
+        </div>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            <span>{TRENDS.map((t) => `${t.t.toUpperCase()} (${t.g})`).join("  ·  ")}  ·  </span>
+            <span>{TRENDS.map((t) => `${t.t.toUpperCase()} (${t.g})`).join("  ·  ")}  ·  </span>
           </div>
         </div>
 
@@ -61,17 +95,26 @@ export default async function HomePage() {
           <span className="script">what couples are searching now</span>
           <h2>2026 Wedding Trends, by the Numbers</h2>
           <div className="trend-grid" id="trendGrid">
-            {TRENDS.map((t) => (
-              <div key={t.t} className="trend fade">
-                <div className="g">{t.g}</div>
-                <div className="t">{t.t}</div>
-              </div>
-            ))}
+            {TRENDS.map((t, idx) => {
+              const num = Number(t.g.replace(/[^0-9.]/g, "")) || 0;
+              return (
+                <div
+                  key={t.t}
+                  className="trend fade-up"
+                  style={{ animationDelay: `${0.04 * (idx % 4)}s` }}
+                >
+                  <span className="trend-idx">{String(idx + 1).padStart(2, "0")}</span>
+                  <div className="g">
+                    <CountUp target={num} prefix="+" suffix="%" duration={1200} />
+                  </div>
+                  <div className="t">{t.t}</div>
+                </div>
+              );
+            })}
           </div>
           <p className="src-note">
             Search growth: Pinterest Wedding Trends Report 2026. Average wedding cost $34,200 and
-            median $18,231: The Knot 2026 Real Weddings Study and The Wedding Report, via industry
-            research.
+            median $18,231: The Knot 2026 Real Weddings Study and The Wedding Report.
           </p>
         </div>
 
@@ -80,6 +123,30 @@ export default async function HomePage() {
         </div>
 
         <IdeasExplorer articles={articles} />
+
+        <div className="band">
+          <div className="band-head">
+            <span className="script">planning method</span>
+            <h2>Three steps to a calm, under-budget wedding</h2>
+          </div>
+          <div className="steps3">
+            <div className="step3">
+              <span className="n">01</span>
+              <b>Pick your real ceiling</b>
+              <p>Start with $10k, $15k, or $25k line-item breakdowns before touring a single venue.</p>
+            </div>
+            <div className="step3">
+              <span className="n">02</span>
+              <b>Compare DIY vs hire</b>
+              <p>See exact florist, drapery, and catering numbers so you only spend where guests notice.</p>
+            </div>
+            <div className="step3">
+              <span className="n">03</span>
+              <b>Print &amp; execute</b>
+              <p>Save clean timelines, seating sheets, and colour swatches ready for your wedding binder.</p>
+            </div>
+          </div>
+        </div>
 
         <div className="adslot" aria-hidden="true">
           <span>Advertisement</span>
