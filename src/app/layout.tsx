@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollHelpers from "@/components/ScrollHelpers";
 import { SITE_URL, SUPABASE_URL, BUCKET } from "@/lib/supabase";
+import { LEGACY_HASH_BOOTSTRAP_SCRIPT } from "@/lib/legacy-hash";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -84,6 +85,10 @@ export default function RootLayout({
       className={`${cormorant.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
       <head>
+        <script
+          id="legacy-hash-bootstrap"
+          dangerouslySetInnerHTML={{ __html: LEGACY_HASH_BOOTSTRAP_SCRIPT }}
+        />
         <link rel="icon" href="data:," />
       </head>
       <body>

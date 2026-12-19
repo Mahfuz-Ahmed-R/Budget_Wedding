@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export function showToast(msg: string) {
   if (typeof window !== "undefined") {
@@ -31,13 +32,16 @@ export default function ScrollHelpers() {
   }, []);
 
   return (
-    <div
-      id="toast"
-      className={`toast ${visible ? "show" : ""}`}
-      role="status"
-      aria-live="polite"
-    >
-      {toastMsg}
-    </div>
+    <>
+      <ThemeToggle />
+      <div
+        id="toast"
+        className={`toast ${visible ? "show" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toastMsg}
+      </div>
+    </>
   );
 }

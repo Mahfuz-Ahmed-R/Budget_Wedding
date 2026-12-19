@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { showToast } from "@/components/ScrollHelpers";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -10,8 +11,9 @@ export default function ContactForm() {
   const [errName, setErrName] = useState("");
   const [errEmail, setErrEmail] = useState("");
   const [errMsg, setErrMsg] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const n = name.trim();
     const em = email.trim();
@@ -35,11 +37,29 @@ export default function ContactForm() {
 
     if (!ok) return;
 
-    const body = encodeURIComponent(`${m}\n\n— ${n} (${em})`);
-    window.location.href = `mailto:jhonskaul527@gmail.com?subject=${encodeURIComponent(
-      `Budget Wedding message from ${n}`
-    )}&body=${body}`;
-    showToast("Opening your email app with the message ready to send.");
+    setSending(true);
+    try {
+      const sb = getSupabaseClient();
+      const { error } = await sb.from("contact_messages").insert({
+        site: "budget-wedding",
+        name: n.slice(0, 100),
+        email: em.slice(0, 200),
+        message: m.slice(0, 4000),
+        status: "new",
+      });
+      if (error) {
+        showToast("Could not send right now. Please try again.");
+        return;
+      }
+      setName("");
+      setEmail("");
+      setMsg("");
+      showToast("Message sent! Thanks for reaching out.");
+    } catch {
+      showToast("Network error. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -86,8 +106,8 @@ export default function ContactForm() {
         </span>
       </label>
       <div>
-        <button className="btn" type="submit">
-          Open in my email app
+        <button className="btn" type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Send message"}
         </button>
       </div>
     </form>

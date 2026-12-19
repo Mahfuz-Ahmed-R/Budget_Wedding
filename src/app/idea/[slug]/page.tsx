@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleActions from "@/components/ArticleActions";
+import CommentsAndRatings from "@/components/CommentsAndRatings";
+import ReadingTools from "@/components/ReadingTools";
+import AuthorBox from "@/components/AuthorBox";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import AdSlot from "@/components/AdSlot";
+import QuickBudgetCalc from "@/components/QuickBudgetCalc";
 import { buildArticleJsonLd } from "@/lib/ld";
 import {
   fetchAllArticles,
@@ -167,9 +173,19 @@ export default async function IdeaPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
       />
       <section>
-        <p className="crumb">
-          <Link href="/">← All wedding ideas</Link>
-        </p>
+        <Breadcrumbs
+          siteUrl={SITE_URL}
+          homeLabel="Wedding Ideas"
+          category={article.cat}
+          title={article.title}
+          currentUrl={url}
+        />
+        <ReadingTools
+          site="budget-wedding"
+          slug={article.slug}
+          title={article.title}
+          containerSelector=".a-body"
+        />
 
         <div className="article-hero">
           <img src={article.img} alt={article.alt || article.title} />
@@ -185,9 +201,16 @@ export default async function IdeaPage({
 
         <div className="a-body">{article.body.map(renderBlock)}</div>
 
-        <div className="adslot" aria-hidden="true">
-          <span>Advertisement</span>
-        </div>
+        <QuickBudgetCalc />
+
+        <AuthorBox
+          siteName="The Budget Wedding"
+          nicheLine="Real wedding budget breakdowns, DIY decor ideas, and practical planning guides without the fluff."
+        />
+
+        <CommentsAndRatings site="budget-wedding" slug={article.slug} itemLabel="idea" />
+
+        <AdSlot />
 
         <div className="toolbar">
           <span className="script">keep planning</span>

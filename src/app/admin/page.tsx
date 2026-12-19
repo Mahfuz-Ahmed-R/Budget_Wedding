@@ -1,5 +1,7 @@
 "use client";
 
+import ModerationPanel from "@/components/ModerationPanel";
+
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { showToast } from "@/components/ScrollHelpers";
 import {
@@ -477,6 +479,7 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+          <ModerationPanel site="budget-wedding" />
         </div>
       </div>
     </section>
