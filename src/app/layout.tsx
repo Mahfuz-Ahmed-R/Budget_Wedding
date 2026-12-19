@@ -85,6 +85,11 @@ export default function RootLayout({
     >
       <head>
         <link rel="icon" href="data:," />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(window.location.pathname!=='/')return;var m=window.location.hash.match(/^#idea-([A-Za-z0-9_-]+)$/);if(m){window.location.replace('/idea/'+m[1]+window.location.search);}})();`,
+          }}
+        />
       </head>
       <body>
         <Script
