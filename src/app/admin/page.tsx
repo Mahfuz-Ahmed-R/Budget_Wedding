@@ -367,7 +367,7 @@ export default function AdminPage() {
                   </div>
                   <div className="adm-field">
                     <label htmlFor="af-meta">
-                      Meta badges (comma-separated, e.g. Real numbers, 50 guests)
+                      Meta badges (comma-separated, e.g. Modelled breakdown, 50 guests)
                     </label>
                     <input
                       id="af-meta"

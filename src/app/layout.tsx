@@ -45,14 +45,14 @@ export const metadata: Metadata = {
     template: "%s — The Budget Wedding",
   },
   description:
-    "The Budget Wedding — beautiful wedding ideas, real budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
+    "The Budget Wedding — beautiful wedding ideas, modelled budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     title: "The Budget Wedding — Ideas, Budgets & Checklists",
     description:
-      "The Budget Wedding — beautiful wedding ideas, real budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
+      "The Budget Wedding — beautiful wedding ideas, modelled budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
     type: "website",
     url: SITE_URL,
     siteName: "The Budget Wedding",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Budget Wedding — Ideas, Budgets & Checklists",
     description:
-      "The Budget Wedding — beautiful wedding ideas, real budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
+      "The Budget Wedding — beautiful wedding ideas, modelled budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

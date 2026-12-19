@@ -14,7 +14,7 @@ export default async function HomePage() {
     {
       src: "/hero.jpg",
       alt: "Romantic budget wedding table setting with candles and florals",
-      caption: "Candlelit Tablescape — $15k Real Wedding",
+      caption: "Candlelit Tablescape — $15k Budget Example",
     },
     ...articles
       .filter((a) => Boolean(a.img))
@@ -47,7 +47,7 @@ export default async function HomePage() {
               price tag.
             </h1>
             <p className="lede fade-up" style={{ animationDelay: "0.2s" }}>
-              Real vendor breakdowns, printable timelines, and the exact 2026
+              Modelled budget breakdowns, printable timelines, and the 2026
               aesthetics couples are saving — planned with intention at $10k,
               $15k, and $25k.
             </p>
@@ -132,13 +132,13 @@ export default async function HomePage() {
           <div className="steps3">
             <div className="step3">
               <span className="n">01</span>
-              <b>Pick your real ceiling</b>
+              <b>Pick your budget ceiling</b>
               <p>Start with $10k, $15k, or $25k line-item breakdowns before touring a single venue.</p>
             </div>
             <div className="step3">
               <span className="n">02</span>
               <b>Compare DIY vs hire</b>
-              <p>See exact florist, drapery, and catering numbers so you only spend where guests notice.</p>
+              <p>See example florist, drapery, and catering numbers so you only spend where guests notice.</p>
             </div>
             <div className="step3">
               <span className="n">03</span>
@@ -160,7 +160,7 @@ export default async function HomePage() {
               plenty spend far less. The gap between those numbers is where this site lives.
             </p>
             <p>
-              Every guide here starts from a real budget — $10k, $15k or $25k — with real cost
+              Every guide here starts from a budget example — $10k, $15k or $25k — with modelled cost
               tables, DIY-versus-hire comparisons and free printables, built around the styles
               couples are loving for 2026.
             </p>

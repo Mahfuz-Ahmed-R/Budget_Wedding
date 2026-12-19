@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/supabase";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About The Budget Wedding — real numbers, DIY-versus-hire comparisons, free printables, and 2026 Pinterest wedding trends.",
+    "About The Budget Wedding — modelled numbers, DIY-versus-hire comparisons, free printables, and 2026 Pinterest wedding trends.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -24,15 +24,14 @@ export default function AboutPage() {
           plenty spend far less. The gap between those numbers is where this site lives.
         </p>
         <p>
-          Every guide here starts from a real budget — $10k, $15k or $25k — with real cost tables,
+          Every guide here starts from a budget example — $10k, $15k or $25k — with modelled cost tables,
           DIY-versus-hire comparisons and free printables, built around the styles couples are
           loving for 2026.
         </p>
         <h2>What every guide promises</h2>
         <ul>
           <li>
-            <strong>Real numbers first.</strong> If we quote a price, it comes from a published study
-            or a real vendor split — venue 29%, catering 24% — not a guess.
+            <strong>Modelled numbers first.</strong> Budget splits are examples to adapt. Published-study figures are named where used, and local vendor prices must be checked before booking.
           </li>
           <li>
             <strong>DIY versus hire, honestly.</strong> We say what is worth doing yourself and what
@@ -50,7 +49,7 @@ export default function AboutPage() {
         <h2>Who writes The Budget Wedding</h2>
         <p>
           <strong>Mahfuz Ahmed</strong> — Personal finance and wedding-budget researcher. Mahfuz
-          breaks down real vendor quotes, DIY-versus-hire costs, and printable checklists so
+          builds modelled budget breakdowns, DIY-versus-hire costs, and printable checklists so
           couples can plan a memorable day without starting marriage in debt.
         </p>
         <h2>How this site makes money</h2>

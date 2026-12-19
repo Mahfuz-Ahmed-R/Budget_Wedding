@@ -35,7 +35,7 @@ export function buildWebsiteJsonLd() {
     name: "The Budget Wedding",
     url: SITE_URL,
     description:
-      "The Budget Wedding — beautiful wedding ideas, real budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
+      "The Budget Wedding — beautiful wedding ideas, modelled budget breakdowns, free checklists and the 2026 Pinterest trends, without the $34,200 price tag.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/?q={search_term_string}`,

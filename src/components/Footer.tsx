@@ -7,8 +7,7 @@ export default function Footer() {
         <div className="foot-brand">
           <b>The Budget Wedding</b>
           <p>
-            Quiet-luxury wedding planning at $10k, $15k and $25k — real vendor
-            breakdowns, printable checklists, and 2026 Pinterest trends.
+            Quiet-luxury wedding planning at $10k, $15k and $25k — modelled budget breakdowns, printable checklists, and 2026 Pinterest trends.
           </p>
         </div>
         <div>

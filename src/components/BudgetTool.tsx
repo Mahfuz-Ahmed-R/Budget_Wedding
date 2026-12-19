@@ -30,7 +30,7 @@ export default function BudgetTool() {
         <span className="script">know your numbers</span>
         <h2>The $15,000 Budget Tool</h2>
         <p style={{ color: "var(--ink-soft)", maxWidth: "44rem", margin: "8px 0 0" }}>
-          Move the slider to your own budget. The split uses the real shape of wedding spending —
+          Move the slider to your own budget. The split uses the modelled shape of wedding spending —
           venue 29% and catering 24% of the total, per The Knot — with a 5% buffer kept back for
           surprises.
         </p>
