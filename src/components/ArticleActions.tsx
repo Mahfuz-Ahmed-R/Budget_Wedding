@@ -1,6 +1,7 @@
 "use client";
 
 import { showToast } from "@/components/ScrollHelpers";
+import SocialShare from "@/components/SocialShare";
 
 interface ArticleActionsProps {
   title: string;
@@ -53,6 +54,7 @@ export default function ArticleActions({ title, url, image }: ArticleActionsProp
       <button type="button" className="btn ghost small" onClick={handleCopy}>
         Copy Link
       </button>
+      <SocialShare title={title} url={url} onToast={showToast} />
     </div>
   );
 }

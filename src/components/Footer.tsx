@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialShare from "@/components/SocialShare";
 
 export default function Footer() {
   return (
@@ -9,6 +10,7 @@ export default function Footer() {
           <p>
             Quiet-luxury wedding planning at $10k, $15k and $25k — modelled budget breakdowns, printable checklists, and 2026 Pinterest trends.
           </p>
+          <SocialShare compact label="Share with friends" />
         </div>
         <div>
           <span className="foot-head">Planning</span>
