@@ -11,18 +11,20 @@ export default function Header() {
   // Legacy hash redirects (#about, #privacy, #contact, #admin, #budget, #idea-...)
   useEffect(() => {
     function handleHash() {
+      if (window.location.pathname !== "/") return;
       const h = window.location.hash;
       if (!h) return;
+      const search = window.location.search;
       if (h.startsWith("#idea-")) {
         const slug = h.slice(6);
-        if (slug) router.replace(`/idea/${slug}`);
+        if (slug) router.replace(`/idea/${slug}${search}`);
         return;
       }
-      if (h === "#about") router.replace("/about");
-      else if (h === "#privacy") router.replace("/privacy");
-      else if (h === "#contact") router.replace("/contact");
-      else if (h === "#admin") router.replace("/admin");
-      else if (h === "#budget") router.replace("/budget");
+      if (h === "#about") router.replace(`/about${search}`);
+      else if (h === "#privacy") router.replace(`/privacy${search}`);
+      else if (h === "#contact") router.replace(`/contact${search}`);
+      else if (h === "#admin") router.replace(`/admin${search}`);
+      else if (h === "#budget") router.replace(`/budget${search}`);
     }
 
     handleHash();
